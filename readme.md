@@ -151,6 +151,8 @@ An example would be:
 C:/ColdFusion2025/cfusion/
 ```
 
+For Adobe 2023 and later, `securitySettings` contains the complete JSON object from `lib/security-settings.json`. If the file is absent, it is omitted on read; writing this property creates or replaces the file.
+
 BoxLang servers expect the `CFHomePath` to be the `config` folder containing the `boxlang.json` file.
 Ex: C:/users/brad/.boxlang/config/
 

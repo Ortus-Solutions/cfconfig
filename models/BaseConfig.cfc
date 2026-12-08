@@ -658,6 +658,8 @@ component accessors="true" {
 	property name='SAMLIdentityProviders' type='struct' _isCFConfig=true;
 	// Adobe-only - Security > SP Configuration
 	property name='SAMLServiceProviders' type='struct' _isCFConfig=true;
+	// Adobe 2023+ security-settings.json contents
+	property name='securitySettings' type='struct' _isCFConfig=true;
 
 	// BoxLang settings
 	// Choose the compiler to use for the runtime. Valid values are: "java", "asm"

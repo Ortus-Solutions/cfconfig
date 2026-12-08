@@ -8,7 +8,7 @@
 * I represent the behavior of reading and writing CF engine config in the format compatible with an Adobe 2016.x server
 * I extend the BaseConfig class, which represents the data itself.
 */
-component accessors=true extends='cfconfig-services.models.BaseAdobe' {
+component accessors=true extends='cfconfig-services.models.providers.Adobe2023' {
 
 	/**
 	* Constructor

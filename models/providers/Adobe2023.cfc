@@ -45,4 +45,33 @@ component accessors=true extends='cfconfig-services.models.BaseAdobe' {
 		return this;
 	}
 
+	function read( string CFHomePath ) {
+		super.read( argumentCollection=arguments );
+		var configFilePath = reReplace( getCFHomePath(), '[\\/]+$', '', 'all' ) & '/lib/security-settings.json';
+		if( fileExists( configFilePath ) ) {
+			setSecuritySettings( deserializeJSON( fileRead( configFilePath ) ) );
+		}
+		return this;
+	}
+
+	function write( string CFHomePath, pauseTasks=false ) {
+		var hasSecuritySettings = !isNull( getSecuritySettings() );
+		if( hasSecuritySettings ) {
+			// The shared writer's system-setting expansion converts nested JSON scalars to strings.
+			var securitySettings = duplicate( getSecuritySettings() );
+		}
+		try {
+			super.write( argumentCollection=arguments );
+		} finally {
+			if( hasSecuritySettings ) {
+				setSecuritySettings( securitySettings );
+			}
+		}
+		if( hasSecuritySettings ) {
+			var configFilePath = reReplace( getCFHomePath(), '[\\/]+$', '', 'all' ) & '/lib/security-settings.json';
+			fileWrite( configFilePath, getJSONPrettyPrint().formatJson( serializeJSON( securitySettings ) ) );
+		}
+		return this;
+	}
+
 }

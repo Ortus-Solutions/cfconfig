@@ -8,7 +8,7 @@
 * I represent the behavior of reading and writing CF engine config in the format compatible with an Adobe 2016.x server
 * I extend the BaseConfig class, which represents the data itself.
 */
-component accessors=true extends='cfconfig-services.models.BaseAdobe' {
+component accessors=true extends='cfconfig-services.models.providers.Adobe2023' {
 
 	/**
 	* Constructor
@@ -37,6 +37,7 @@ component accessors=true extends='cfconfig-services.models.BaseAdobe' {
 		setCloudConfigTemplate( expandPath( '/cfconfig-services/resources/adobe2025/neo-cloud-config.xml' ) );
 		setCloudCredTemplate( expandPath( '/cfconfig-services/resources/adobe2025/neo-cloudcredential.xml' ) );
 		setSAMLTemplate( expandPath( '/cfconfig-services/resources/adobe2025/neo-saml.xml' ) );
+		structDelete( variables, 'pathFilterConfigTemplate' );
 		setSupportsMultiCloud( true );
 
 		setVersion( '2025-beta' );
